@@ -24,6 +24,7 @@ export default function AvatarCard({ socialLinks, onSocialClick }: AvatarCardPro
           alt="Frenda avatar"
           className="w-full h-full object-cover rounded-full relative z-10 transition-all duration-300 hover:scale-110 hover:rotate-6"
           data-testid="img-avatar"
+          style={{ border: 'none' }}
         />
       </div>
       
