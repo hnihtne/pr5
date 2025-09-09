@@ -11,6 +11,7 @@ export default function AudioControls() {
   useEffect(() => {
     const autoPlay = () => {
       if (audioRef.current && !isAutoPlayed) {
+        audioRef.current.volume = 0.3; // Set volume programmatically
         audioRef.current.play()
           .then(() => {
             setIsPlaying(true);
@@ -47,7 +48,6 @@ export default function AudioControls() {
           ref={audioRef}
           loop
           preload="auto"
-          volume={0.3}
         >
           {/* Free cyberpunk music from YouTube Audio Library */}
           <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav" />
