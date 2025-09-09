@@ -1,0 +1,590 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nck/frenda - Cyberpunk Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    colors: {
+                        background: "var(--background)",
+                        foreground: "var(--foreground)",
+                        card: {
+                            DEFAULT: "var(--card)",
+                            foreground: "var(--card-foreground)",
+                        },
+                        primary: {
+                            DEFAULT: "var(--primary)",
+                            foreground: "var(--primary-foreground)",
+                        },
+                        secondary: {
+                            DEFAULT: "var(--secondary)",
+                            foreground: "var(--secondary-foreground)",
+                        },
+                        muted: {
+                            DEFAULT: "var(--muted)",
+                            foreground: "var(--muted-foreground)",
+                        },
+                        accent: {
+                            DEFAULT: "var(--accent)",
+                            foreground: "var(--accent-foreground)",
+                        },
+                        border: "var(--border)",
+                        ring: "var(--ring)",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "system-ui", "sans-serif"],
+                        mono: ["JetBrains Mono", "monospace"],
+                    }
+                },
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --background: hsl(220 13% 9%);
+            --foreground: hsl(220 9% 89%);
+            --card: hsla(220 13% 15% / 0.15);
+            --card-foreground: hsl(220 9% 89%);
+            --primary: hsl(325 100% 70%);
+            --primary-foreground: hsl(220 13% 9%);
+            --secondary: hsl(270 95% 75%);
+            --secondary-foreground: hsl(220 13% 9%);
+            --muted: hsla(220 9% 39% / 0.3);
+            --muted-foreground: hsl(220 9% 65%);
+            --accent: hsl(195 100% 50%);
+            --accent-foreground: hsl(220 13% 9%);
+            --border: hsla(220 9% 89% / 0.15);
+            --ring: hsl(325 100% 70%);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .cyberpunk-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, 
+                hsl(220 13% 9%) 0%, 
+                hsl(270 25% 8%) 25%, 
+                hsl(320 20% 12%) 50%, 
+                hsl(270 25% 8%) 75%, 
+                hsl(220 13% 9%) 100%
+            );
+        }
+
+        .cyberpunk-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, hsla(325 100% 70% / 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, hsla(270 95% 75% / 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, hsla(195 100% 50% / 0.1) 0%, transparent 50%);
+        }
+
+        .industrial-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background-image: url('https://pixabay.com/get/g12c819f73ee79d9901d170ba902b05ba116dc6325401bbdda71f65d7592ffa02ca3528074105061abde1fc70b9e0775fc67addf4747a111599bca7960c50ce47_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            50% { transform: translateY(-100px) translateX(50px) rotate(180deg); }
+        }
+
+        .glass-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: hsla(220 13% 15% / 0.25);
+            border-color: hsla(325 100% 70% / 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px hsla(325 100% 70% / 0.1);
+        }
+
+        .avatar-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .social-icon {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, var(--primary), transparent);
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .social-icon:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+            color: var(--primary-foreground);
+        }
+
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: hsla(325 100% 70% / 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .typing-animation {
+            border-right: 2px solid var(--primary);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: var(--primary); }
+            51%, 100% { border-color: transparent; }
+        }
+
+        .audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .link-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, hsla(325 100% 70% / 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .link-card:hover::before {
+            left: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .particles { display: none; }
+            .industrial-overlay { background-attachment: scroll; }
+        }
+    </style>
+</head>
+<body>
+    <!-- @COMPONENT: CyberpunkBackground -->
+    <div class="cyberpunk-bg"></div>
+    <!-- Industrial texture overlay -->
+    <div class="industrial-overlay"></div>
+    <!-- @END_COMPONENT: CyberpunkBackground -->
+
+    <!-- @COMPONENT: ParticleSystem -->
+    <div class="particles" id="particles"></div>
+    <!-- @END_COMPONENT: ParticleSystem -->
+
+    <!-- @COMPONENT: AudioControls -->
+    <div class="audio-controls">
+        <div class="glass-card p-2">
+            <audio id="bgMusic" loop data-implementation="Add background music file">
+                <source src="#" type="audio/mpeg" data-mock="true">
+            </audio>
+            <button id="musicToggle" class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-accent hover:text-accent-foreground transition-colors" data-event="click:toggleMusic">
+                <i class="fas fa-music text-sm"></i>
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AudioControls -->
+
+    <!-- @COMPONENT: MainProfileCard -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md mx-auto space-y-6">
+            
+            <!-- Avatar and Header Section -->
+            <div class="glass-card p-8 text-center">
+                <div class="avatar-container w-24 h-24 mx-auto mb-6 rounded-full relative">
+                    <div class="avatar-glow"></div>
+                    <!-- Anime character portrait for avatar -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Frenda avatar" 
+                         class="w-full h-full object-cover rounded-full relative z-10 transition-transform duration-300 hover:scale-110"
+                         data-mock-image="true" 
+                         data-implementation="Replace with anime character avatar">
+                </div>
+                
+                <h1 class="text-2xl font-bold mb-2 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    frenda
+                </h1>
+                
+                <p class="text-muted-foreground font-mono text-sm mb-4 typing-animation" id="greeting">
+                    Hello :)
+                </p>
+                
+                <div class="flex justify-center space-x-1 mb-4">
+                    <div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                    <div class="w-2 h-2 bg-secondary rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+                    <div class="w-2 h-2 bg-accent rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="flex justify-center space-x-4">
+                    <!-- @MAP: socialLinks.map(link => ( -->
+                    <button class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300" data-event="click:openSocial" data-bind="link.platform">
+                        <i class="fab fa-twitter text-lg" data-mock="true"></i>
+                    </button>
+                    <button class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-accent transition-all duration-300" data-event="click:openSocial" data-bind="link.platform">
+                        <i class="fab fa-instagram text-lg" data-mock="true"></i>
+                    </button>
+                    <button class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-secondary transition-all duration-300" data-event="click:openSocial" data-bind="link.platform">
+                        <i class="fab fa-github text-lg" data-mock="true"></i>
+                    </button>
+                    <button class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300" data-event="click:openSocial" data-bind="link.platform">
+                        <i class="fas fa-link text-lg" data-mock="true"></i>
+                    </button>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Links Section -->
+            <div class="space-y-4">
+                <!-- @MAP: links.map(link => ( -->
+                <div class="link-card glass-card p-4 ripple cursor-pointer" data-event="click:openLink" data-bind="link.url">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                            <i class="fas fa-external-link-alt text-primary-foreground text-sm" data-mock="true"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-foreground" data-bind="link.title">Loader</h3>
+                            <p class="text-sm text-muted-foreground font-mono" data-bind="link.url" data-mock="true">https://www.nextudr.me</p>
+                        </div>
+                        <i class="fas fa-chevron-right text-muted-foreground"></i>
+                    </div>
+                </div>
+
+                <div class="link-card glass-card p-4 ripple cursor-pointer" data-event="click:openLink" data-bind="link.url">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                            <i class="fas fa-archive text-secondary-foreground text-sm" data-mock="true"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-foreground" data-bind="link.title">ChatGL Archive</h3>
+                            <p class="text-sm text-muted-foreground font-mono" data-bind="link.url" data-mock="true">https://archive.chatgl.org</p>
+                        </div>
+                        <i class="fas fa-chevron-right text-muted-foreground"></i>
+                    </div>
+                </div>
+
+                <div class="link-card glass-card p-4 ripple cursor-pointer" data-event="click:openLink" data-bind="link.url">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent to-primary flex items-center justify-center">
+                            <i class="fas fa-code text-accent-foreground text-sm" data-mock="true"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-foreground" data-bind="link.title">Another BIO</h3>
+                            <p class="text-sm text-muted-foreground font-mono" data-bind="link.url" data-mock="true">https://frendalol.sexpage.app</p>
+                        </div>
+                        <i class="fas fa-chevron-right text-muted-foreground"></i>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <!-- Discord Section -->
+            <div class="glass-card p-6">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                        <!-- Anime character portrait for Discord avatar -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                             alt="Discord avatar" 
+                             class="w-full h-full object-cover rounded-full"
+                             data-mock-image="true" 
+                             data-implementation="Replace with Discord avatar">
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-foreground" data-bind="discord.username">@frenda3y</p>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            <span class="text-sm text-muted-foreground">Online</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="w-full ripple bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-primary-foreground font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105" data-event="click:addDiscord">
+                    <i class="fab fa-discord mr-2"></i>
+                    Add on Discord
+                </button>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center">
+                <p class="text-xs text-muted-foreground font-mono">
+                    UI/UX Designer | <span class="text-accent">is.bvkt.java</span>
+                </p>
+            </div>
+
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MainProfileCard -->
+
+    <script>
+        (function() {
+            // Particle system initialization
+            function createParticles() {
+                const particlesContainer = document.getElementById('particles');
+                const particleCount = window.innerWidth > 768 ? 50 : 20;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 20 + 's';
+                    particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            // Typing animation for greeting
+            function typeText(element, text, speed = 100) {
+                element.textContent = '';
+                element.classList.add('typing-animation');
+                
+                for (let i = 0; i < text.length; i++) {
+                    setTimeout(() => {
+                        element.textContent += text[i];
+                        if (i === text.length - 1) {
+                            setTimeout(() => {
+                                element.classList.remove('typing-animation');
+                            }, 1000);
+                        }
+                    }, i * speed);
+                }
+            }
+
+            // Audio controls
+            function setupAudioControls() {
+                const musicToggle = document.getElementById('musicToggle');
+                const bgMusic = document.getElementById('bgMusic');
+                let isPlaying = false;
+
+                musicToggle.addEventListener('click', function() {
+                    // TODO: Implement audio toggle functionality
+                    if (isPlaying) {
+                        // bgMusic.pause();
+                        this.innerHTML = '<i class="fas fa-music text-sm"></i>';
+                        isPlaying = false;
+                    } else {
+                        // bgMusic.play();
+                        this.innerHTML = '<i class="fas fa-pause text-sm"></i>';
+                        isPlaying = true;
+                    }
+                });
+            }
+
+            // Ripple effect for buttons
+            function addRippleEffect() {
+                document.querySelectorAll('.ripple').forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        const ripple = document.createElement('span');
+                        const rect = this.getBoundingClientRect();
+                        const size = Math.max(rect.width, rect.height);
+                        const x = e.clientX - rect.left - size / 2;
+                        const y = e.clientY - rect.top - size / 2;
+                        
+                        ripple.style.width = ripple.style.height = size + 'px';
+                        ripple.style.left = x + 'px';
+                        ripple.style.top = y + 'px';
+                        ripple.classList.add('ripple-effect');
+                        
+                        this.appendChild(ripple);
+                        
+                        setTimeout(() => {
+                            ripple.remove();
+                        }, 600);
+                    });
+                });
+            }
+
+            // Link interactions
+            function setupLinkInteractions() {
+                document.querySelectorAll('.link-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        // TODO: Implement link opening functionality
+                        const url = this.getAttribute('data-bind') || '#';
+                        console.log('Opening link:', url);
+                        // window.open(url, '_blank');
+                    });
+                });
+
+                document.querySelectorAll('.social-icon').forEach(icon => {
+                    icon.addEventListener('click', function() {
+                        // TODO: Implement social media link functionality
+                        const platform = this.getAttribute('data-bind') || 'unknown';
+                        console.log('Opening social platform:', platform);
+                    });
+                });
+            }
+
+            // Discord button interaction
+            function setupDiscordButton() {
+                const discordButton = document.querySelector('[data-event="click:addDiscord"]');
+                if (discordButton) {
+                    discordButton.addEventListener('click', function() {
+                        // TODO: Implement Discord add functionality
+                        console.log('Adding user on Discord');
+                        this.innerHTML = '<i class="fas fa-check mr-2"></i>Added!';
+                        setTimeout(() => {
+                            this.innerHTML = '<i class="fab fa-discord mr-2"></i>Add on Discord';
+                        }, 2000);
+                    });
+                }
+            }
+
+            // Parallax effect for background
+            function setupParallax() {
+                window.addEventListener('scroll', function() {
+                    const scrolled = window.pageYOffset;
+                    const background = document.querySelector('.industrial-overlay');
+                    if (background) {
+                        background.style.transform = `translateY(${scrolled * 0.5}px)`;
+                    }
+                });
+            }
+
+            // Initialize everything
+            document.addEventListener('DOMContentLoaded', function() {
+                createParticles();
+                const greetingElement = document.getElementById('greeting');
+                if (greetingElement) {
+                    setTimeout(() => typeText(greetingElement, 'Hello :)', 150), 500);
+                }
+                setupAudioControls();
+                addRippleEffect();
+                setupLinkInteractions();
+                setupDiscordButton();
+                setupParallax();
+            });
+
+            // Responsive particle management
+            window.addEventListener('resize', function() {
+                const particlesContainer = document.getElementById('particles');
+                if (particlesContainer) {
+                    particlesContainer.innerHTML = '';
+                    createParticles();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

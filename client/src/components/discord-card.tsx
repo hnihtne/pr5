@@ -28,7 +28,7 @@ export default function DiscordCard() {
         
         <div className="flex-1">
           <p className="font-semibold text-foreground" data-testid="text-discord-username">
-            @frenda3y
+            @hnihtne
           </p>
           <div className="flex items-center space-x-2">
             <div className="w-2 h-2 bg-green-400 rounded-full" />

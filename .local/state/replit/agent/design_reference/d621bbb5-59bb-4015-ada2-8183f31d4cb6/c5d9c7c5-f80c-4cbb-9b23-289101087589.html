@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nck/frenda</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #2c2f33;
+      font-family: Consolas, 'Courier New', monospace;
+      color: #eaeaea;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated Background */
+    .animated-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Floating Particles */
+    .particle {
+      position: absolute;
+      background: rgba(114, 137, 218, 0.1);
+      border-radius: 50%;
+      animation: float 6s infinite linear;
+    }
+
+    .particle:nth-child(1) {
+      width: 4px;
+      height: 4px;
+      left: 10%;
+      animation-delay: -1s;
+      animation-duration: 8s;
+    }
+
+    .particle:nth-child(2) {
+      width: 6px;
+      height: 6px;
+      left: 20%;
+      animation-delay: -2s;
+      animation-duration: 12s;
+    }
+
+    .particle:nth-child(3) {
+      width: 3px;
+      height: 3px;
+      left: 30%;
+      animation-delay: -3s;
+      animation-duration: 10s;
+    }
+
+    .particle:nth-child(4) {
+      width: 5px;
+      height: 5px;
+      left: 40%;
+      animation-delay: -4s;
+      animation-duration: 9s;
+    }
+
+    .particle:nth-child(5) {
+      width: 4px;
+      height: 4px;
+      left: 50%;
+      animation-delay: -5s;
+      animation-duration: 11s;
+    }
+
+    .particle:nth-child(6) {
+      width: 7px;
+      height: 7px;
+      left: 60%;
+      animation-delay: -1.5s;
+      animation-duration: 7s;
+    }
+
+    .particle:nth-child(7) {
+      width: 3px;
+      height: 3px;
+      left: 70%;
+      animation-delay: -2.5s;
+      animation-duration: 13s;
+    }
+
+    .particle:nth-child(8) {
+      width: 5px;
+      height: 5px;
+      left: 80%;
+      animation-delay: -3.5s;
+      animation-duration: 8.5s;
+    }
+
+    .particle:nth-child(9) {
+      width: 4px;
+      height: 4px;
+      left: 90%;
+      animation-delay: -4.5s;
+      animation-duration: 10.5s;
+    }
+
+    /* Geometric Shapes */
+    .geometric-shape {
+      position: absolute;
+      border: 1px solid rgba(0, 175, 244, 0.1);
+      animation: rotate 20s infinite linear;
+    }
+
+    .shape-1 {
+      width: 60px;
+      height: 60px;
+      top: 20%;
+      left: 15%;
+      border-radius: 4px;
+      animation-delay: -2s;
+      animation-duration: 25s;
+    }
+
+    .shape-2 {
+      width: 40px;
+      height: 40px;
+      top: 70%;
+      right: 20%;
+      border-radius: 50%;
+      animation-delay: -8s;
+      animation-duration: 18s;
+    }
+
+    .shape-3 {
+      width: 80px;
+      height: 80px;
+      top: 50%;
+      left: 80%;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      background: rgba(114, 137, 218, 0.05);
+      border: none;
+      animation-delay: -5s;
+      animation-duration: 22s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) translateX(50px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes rotate {
+      0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 0.1;
+      }
+      50% {
+        opacity: 0.2;
+      }
+      100% {
+        transform: rotate(360deg) scale(1.1);
+        opacity: 0.1;
+      }
+    }
+
+    /* Main Window */
+    .window {
+      background: #23272a;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+      margin: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .window:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .titlebar {
+      background: #1e1e1e;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      user-select: none;
+    }
+
+    .window-title {
+      font-weight: 600;
+      color: #eaeaea;
+      opacity: 0.9;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      font-size: 16px;
+    }
+
+    .control-btn {
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 20px;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.1);
+    }
+
+    .control-btn.minimize:hover {
+      background: rgba(255, 193, 7, 0.2);
+      color: #ffc107;
+    }
+
+    .control-btn.maximize:hover {
+      background: rgba(40, 167, 69, 0.2);
+      color: #28a745;
+    }
+
+    .control-btn.close:hover {
+      background: rgba(220, 53, 69, 0.2);
+      color: #dc3545;
+    }
+
+    .content {
+      padding: 24px;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 120px;
+    }
+
+    .profile-line {
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emoji {
+      font-size: 16px;
+      width: 20px;
+    }
+
+    .profile-text {
+      flex: 1;
+    }
+
+    a {
+      color: #00aff4;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #33c3f7;
+      text-shadow: 0 0 8px rgba(0, 175, 244, 0.3);
+    }
+
+    .typing-animation {
+      border-right: 2px solid #00aff4;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { border-color: #00aff4; }
+      51%, 100% { border-color: transparent; }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 20vh;
+      }
+
+      .window {
+        max-width: 100%;
+        margin: 10px;
+      }
+
+      .titlebar {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .controls {
+        gap: 8px;
+      }
+
+      .control-btn {
+        width: 20px;
+        height: 18px;
+        font-size: 14px;
+      }
+
+      .content {
+        padding: 20px 16px;
+        font-size: 13px;
+      }
+
+      .profile-line {
+        margin: 10px 0;
+        gap: 10px;
+      }
+
+      .emoji {
+        font-size: 14px;
+        width: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 16px 12px;
+        font-size: 12px;
+      }
+
+      .window-title {
+        font-size: 11px;
+      }
+    }
+
+    /* Loading animation for enhanced UX */
+    .window {
+      animation: windowAppear 0.6s ease-out;
+    }
+
+    @keyframes windowAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-background">
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <!-- Geometric Shapes -->
+    <div class="geometric-shape shape-1"></div>
+    <div class="geometric-shape shape-2"></div>
+    <div class="geometric-shape shape-3"></div>
+  </div>
+
+  <!-- Main Window -->
+  <div class="window">
+    <div class="titlebar">
+      <span class="window-title">nck/frenda -loser-</span>
+      <div class="controls">
+        <div class="control-btn minimize" title="Minimize">⎯</div>
+        <div class="control-btn maximize" title="Maximize">❐</div>
+        <div class="control-btn close" title="Close">⤬</div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="profile-line">
+        <span class="emoji">🔗</span>
+        <div class="profile-text">
+          <a href="https://e-z.bio/Necakco" target="_blank" rel="noopener noreferrer">https://e-z.bio/Necakco</a>
+        </div>
+      </div>
+      <div class="profile-line">
+        <span class="emoji">💻</span>
+        <div class="profile-text typing-animation">
+          UI/UX Designer | is.bvkt.java
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Enhanced window controls interactivity
+    (function() {
+      const controls = document.querySelectorAll('.control-btn');
+      
+      controls.forEach(control => {
+        control.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Add click animation
+          this.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            this.style.transform = '';
+          }, 100);
+
+          // TODO: Implement actual window control functionality
+          // This would integrate with electron or web app framework
+          if (this.classList.contains('close')) {
+            console.log('Close window clicked');
+          } else if (this.classList.contains('minimize')) {
+            console.log('Minimize window clicked');
+          } else if (this.classList.contains('maximize')) {
+            console.log('Maximize window clicked');
+          }
+        });
+      });
+
+      // Add more particles dynamically for enhanced animation
+      const background = document.querySelector('.animated-background');
+      
+      function createParticle() {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.width = (Math.random() * 4 + 3) + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        particle.style.animationDelay = Math.random() * 2 + 's';
+        
+        background.appendChild(particle);
+        
+        // Remove particle after animation
+        setTimeout(() => {
+          if (particle.parentNode) {
+            particle.parentNode.removeChild(particle);
+          }
+        }, 15000);
+      }
+
+      // Create new particles periodically
+      setInterval(createParticle, 2000);
+
+      // Typing animation effect
+      const typingElement = document.querySelector('.typing-animation');
+      if (typingElement) {
+        setInterval(() => {
+          typingElement.style.borderColor = typingElement.style.borderColor === 'transparent' ? '#00aff4' : 'transparent';
+        }, 600);
+      }
+    })();
+  </script>
+</body>
+</html>

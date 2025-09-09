@@ -1,0 +1,264 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nck/frenda - Terminal Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        lg: "8px",
+                        md: "6px",
+                        sm: "4px",
+                    },
+                    colors: {
+                        background: "#2c2f33",
+                        foreground: "#eaeaea",
+                        window: "#23272a",
+                        titlebar: "#1e1e1e",
+                        accent: "#00aff4",
+                        success: "#43b581",
+                        warning: "#faa61a",
+                        border: "#404040",
+                        muted: "#72767d",
+                    },
+                    fontFamily: {
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-in-out',
+                        'slide-up': 'slideUp 0.2s ease-out',
+                    }
+                },
+            }
+        };
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        body {
+            background-color: #2c2f33;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+        }
+        .window-shadow {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        .terminal-border {
+            border: 1px solid #404040;
+        }
+        .glow {
+            box-shadow: 0 0 8px rgba(0, 175, 244, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 animate-fade-in">
+    <!-- @COMPONENT: DesktopWindow [main application window] -->
+    <div class="w-full max-w-2xl window-shadow rounded-lg overflow-hidden animate-slide-up">
+        <!-- @COMPONENT: WindowTitlebar [desktop window controls] -->
+        <div class="bg-titlebar px-4 py-3 flex justify-between items-center border-b border-border">
+            <div class="flex items-center gap-3">
+                <div class="flex gap-2">
+                    <button class="w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors duration-200" 
+                            data-event="click:closeWindow" title="Close"></button>
+                    <button class="w-3 h-3 rounded-full bg-warning hover:bg-yellow-400 transition-colors duration-200" 
+                            data-event="click:minimizeWindow" title="Minimize"></button>
+                    <button class="w-3 h-3 rounded-full bg-success hover:bg-green-400 transition-colors duration-200" 
+                            data-event="click:maximizeWindow" title="Maximize"></button>
+                </div>
+                <span class="text-foreground text-sm font-mono">nck/frenda -terminal-</span>
+            </div>
+            <div class="text-muted text-xs font-mono">v2.1.0</div>
+        </div>
+        <!-- @END_COMPONENT: WindowTitlebar -->
+
+        <!-- @COMPONENT: WindowContent [main content area] -->
+        <div class="bg-window">
+            <!-- @COMPONENT: TabNavigation [file browser style tabs] -->
+            <div class="border-b border-border">
+                <div class="flex">
+                    <button class="px-4 py-2 text-sm bg-titlebar text-accent border-r border-border hover:bg-opacity-80 transition-colors duration-200 font-mono">
+                        📁 profile.txt
+                    </button>
+                    <button class="px-4 py-2 text-sm text-muted hover:text-foreground hover:bg-titlebar transition-colors duration-200 border-r border-border font-mono">
+                        🔧 config.json
+                    </button>
+                    <button class="px-4 py-2 text-sm text-muted hover:text-foreground hover:bg-titlebar transition-colors duration-200 border-r border-border font-mono">
+                        📊 stats.log
+                    </button>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TabNavigation -->
+
+            <!-- @COMPONENT: ProfileContent [main profile information] -->
+            <div class="p-6 space-y-6">
+                <!-- Header Section -->
+                <div class="terminal-border rounded-md p-4 bg-titlebar">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-2 h-2 rounded-full bg-success animate-pulse"></div>
+                        <span class="text-success text-sm font-mono">ONLINE</span>
+                    </div>
+                    <h1 class="text-xl font-mono text-foreground mb-2">
+                        <span class="text-muted">$</span> whoami
+                    </h1>
+                    <p class="text-accent font-mono">nck/frenda</p>
+                    <p class="text-muted text-sm font-mono mt-1">UI/UX Designer | Creative Developer</p>
+                </div>
+
+                <!-- Links Section -->
+                <div class="terminal-border rounded-md p-4 bg-titlebar">
+                    <h2 class="text-foreground font-mono mb-3 flex items-center gap-2">
+                        <span class="text-muted">$</span> ls -la links/
+                    </h2>
+                    <div class="space-y-2 text-sm font-mono">
+                        <div class="flex items-center gap-3 hover:bg-window rounded p-2 transition-colors duration-200">
+                            <span class="text-accent">🔗</span>
+                            <a href="https://e-z.bio/Necakco" target="_blank" 
+                               class="text-accent hover:text-blue-300 hover:underline transition-colors duration-200"
+                               data-mock="true">
+                                https://e-z.bio/Necakco
+                            </a>
+                            <span class="text-muted text-xs ml-auto">portfolio</span>
+                        </div>
+                        <div class="flex items-center gap-3 hover:bg-window rounded p-2 transition-colors duration-200" data-mock="true">
+                            <span class="text-success">💻</span>
+                            <a href="#" class="text-accent hover:text-blue-300 hover:underline transition-colors duration-200">
+                                github.com/necakco
+                            </a>
+                            <span class="text-muted text-xs ml-auto">repositories</span>
+                        </div>
+                        <div class="flex items-center gap-3 hover:bg-window rounded p-2 transition-colors duration-200" data-mock="true">
+                            <span class="text-warning">🎨</span>
+                            <a href="#" class="text-accent hover:text-blue-300 hover:underline transition-colors duration-200">
+                                dribbble.com/necakco
+                            </a>
+                            <span class="text-muted text-xs ml-auto">designs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="terminal-border rounded-md p-4 bg-titlebar">
+                    <h2 class="text-foreground font-mono mb-3 flex items-center gap-2">
+                        <span class="text-muted">$</span> cat skills.txt
+                    </h2>
+                    <div class="grid grid-cols-2 gap-3 text-sm font-mono">
+                        <div class="space-y-1" data-mock="true">
+                            <div class="text-accent">Frontend:</div>
+                            <div class="text-muted pl-2">• React/Next.js</div>
+                            <div class="text-muted pl-2">• TypeScript</div>
+                            <div class="text-muted pl-2">• Tailwind CSS</div>
+                        </div>
+                        <div class="space-y-1" data-mock="true">
+                            <div class="text-accent">Design:</div>
+                            <div class="text-muted pl-2">• Figma</div>
+                            <div class="text-muted pl-2">• Adobe CC</div>
+                            <div class="text-muted pl-2">• Prototyping</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Section -->
+                <div class="terminal-border rounded-md p-4 bg-titlebar">
+                    <h2 class="text-foreground font-mono mb-3 flex items-center gap-2">
+                        <span class="text-muted">$</span> systemctl status
+                    </h2>
+                    <div class="space-y-2 text-sm font-mono">
+                        <div class="flex items-center justify-between" data-mock="true">
+                            <span class="text-muted">🎯 Current Focus:</span>
+                            <span class="text-success">UI/UX Projects</span>
+                        </div>
+                        <div class="flex items-center justify-between" data-mock="true">
+                            <span class="text-muted">📍 Location:</span>
+                            <span class="text-foreground">Remote</span>
+                        </div>
+                        <div class="flex items-center justify-between" data-mock="true">
+                            <span class="text-muted">⏰ Timezone:</span>
+                            <span class="text-foreground" data-bind="user.timezone">UTC+0</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-muted">🔄 Last Updated:</span>
+                            <span class="text-accent" data-bind="profile.lastUpdated">2024-01-15</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="terminal-border rounded-md p-4 bg-titlebar">
+                    <h2 class="text-foreground font-mono mb-3 flex items-center gap-2">
+                        <span class="text-muted">$</span> ping contact
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button class="terminal-border rounded p-3 hover:bg-window transition-colors duration-200 text-left font-mono text-sm group"
+                                data-event="click:openEmail" data-mock="true">
+                            <div class="text-accent group-hover:text-blue-300 transition-colors">📧 Email</div>
+                            <div class="text-muted text-xs mt-1">Open mail client</div>
+                        </button>
+                        <button class="terminal-border rounded p-3 hover:bg-window transition-colors duration-200 text-left font-mono text-sm group"
+                                data-event="click:openDiscord" data-mock="true">
+                            <div class="text-accent group-hover:text-blue-300 transition-colors">💬 Discord</div>
+                            <div class="text-muted text-xs mt-1">Start conversation</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ProfileContent -->
+
+            <!-- @COMPONENT: StatusBar [bottom status information] -->
+            <div class="bg-titlebar border-t border-border px-4 py-2 flex justify-between items-center text-xs font-mono">
+                <div class="flex items-center gap-4">
+                    <span class="text-muted">Lines: 42</span>
+                    <span class="text-muted">Size: 2.1KB</span>
+                    <span class="text-success">UTF-8</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-success"></div>
+                    <span class="text-success">Connected</span>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: StatusBar -->
+        </div>
+        <!-- @END_COMPONENT: WindowContent -->
+    </div>
+    <!-- @END_COMPONENT: DesktopWindow -->
+
+    <script>
+        // TODO: Implement window control functionality
+        (function() {
+            // Simple hover effects and interactions
+            const buttons = document.querySelectorAll('button');
+            const links = document.querySelectorAll('a');
+            
+            // Add focus states for accessibility
+            buttons.forEach(button => {
+                button.addEventListener('focus', function() {
+                    this.classList.add('glow');
+                });
+                button.addEventListener('blur', function() {
+                    this.classList.remove('glow');
+                });
+            });
+
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    // TODO: Implement escape key functionality
+                    console.log('ESC pressed - would close modals/menus');
+                }
+            });
+
+            // TODO: Implement tab switching functionality
+            const tabs = document.querySelectorAll('[data-event*="tab"]');
+            // TODO: Implement contact button functionality
+            const contactButtons = document.querySelectorAll('[data-event*="contact"]');
+        })();
+    </script>
+</body>
+</html>
