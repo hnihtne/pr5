@@ -18,9 +18,9 @@ export default function DiscordCard() {
       <div className="flex items-center space-x-4 mb-4">
         <div className="w-12 h-12 rounded-full holo-avatar overflow-hidden">
           <img 
-            src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150"
+            src="@assets/259d29fb9c9037193ba1bc013aab7772_1757421296668.jpg"
             alt="Discord avatar"
-            className="w-full h-full object-cover rounded-full border-2 border-primary/50"
+            className="w-full h-full object-cover rounded-full border-2 border-primary/50 transition-transform duration-300 hover:scale-110"
             data-testid="img-discord-avatar"
           />
         </div>

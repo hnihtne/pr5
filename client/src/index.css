@@ -240,6 +240,7 @@
   border-radius: 50%;
   z-index: -1;
   animation: holo-rotate 3s linear infinite;
+  filter: blur(1px);
 }
 
 .holo-avatar::after {
@@ -257,11 +258,37 @@
   border-radius: 50%;
   z-index: -2;
   animation: holo-rotate 4s linear infinite reverse;
+  filter: blur(2px);
 }
 
 @keyframes holo-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.05); }
+  to { transform: rotate(360deg) scale(1); }
+}
+
+/* Floating animation for avatar */
+.holo-avatar img {
+  animation: float-avatar 6s ease-in-out infinite;
+}
+
+@keyframes float-avatar {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+    filter: hue-rotate(0deg);
+  }
+  25% { 
+    transform: translateY(-5px) rotate(2deg); 
+    filter: hue-rotate(90deg);
+  }
+  50% { 
+    transform: translateY(-8px) rotate(0deg); 
+    filter: hue-rotate(180deg);
+  }
+  75% { 
+    transform: translateY(-5px) rotate(-2deg); 
+    filter: hue-rotate(270deg);
+  }
 }
 
 /* Glitch effect */

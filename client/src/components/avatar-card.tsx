@@ -19,9 +19,9 @@ export default function AvatarCard({ socialLinks, onSocialClick }: AvatarCardPro
     <Card className="glass-card neon-border p-8 text-center hover:bg-card/40 hover:neon-glow hover:-translate-y-1 hover:shadow-2xl transition-all duration-500">
       <div className="relative w-28 h-28 mx-auto mb-6 holo-avatar">
         <img 
-          src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300"
+          src="@assets/259d29fb9c9037193ba1bc013aab7772_1757421296668.jpg"
           alt="Frenda avatar"
-          className="w-full h-full object-cover rounded-full relative z-10 transition-transform duration-300 hover:scale-110 border-2 border-primary/50"
+          className="w-full h-full object-cover rounded-full relative z-10 transition-all duration-300 hover:scale-110 hover:rotate-6 border-2 border-primary/50 animate-pulse"
           data-testid="img-avatar"
         />
       </div>
