@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import TypingText from "@/components/typing-text";
+import avatarImage from "@assets/259d29fb9c9037193ba1bc013aab7772_1757421296668.jpg";
 
 interface SocialLink {
   platform: string;
@@ -19,7 +20,7 @@ export default function AvatarCard({ socialLinks, onSocialClick }: AvatarCardPro
     <Card className="glass-card neon-border p-8 text-center hover:bg-card/40 hover:neon-glow hover:-translate-y-1 hover:shadow-2xl transition-all duration-500">
       <div className="relative w-28 h-28 mx-auto mb-6 holo-avatar">
         <img 
-          src="@assets/259d29fb9c9037193ba1bc013aab7772_1757421296668.jpg"
+          src={avatarImage}
           alt="Frenda avatar"
           className="w-full h-full object-cover rounded-full relative z-10 transition-all duration-300 hover:scale-110 hover:rotate-6 border-2 border-primary/50 animate-pulse"
           data-testid="img-avatar"

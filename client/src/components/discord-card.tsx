@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import avatarImage from "@assets/259d29fb9c9037193ba1bc013aab7772_1757421296668.jpg";
 
 export default function DiscordCard() {
   const [isAdded, setIsAdded] = useState(false);
@@ -18,7 +19,7 @@ export default function DiscordCard() {
       <div className="flex items-center space-x-4 mb-4">
         <div className="w-12 h-12 rounded-full holo-avatar overflow-hidden">
           <img 
-            src="@assets/259d29fb9c9037193ba1bc013aab7772_1757421296668.jpg"
+            src={avatarImage}
             alt="Discord avatar"
             className="w-full h-full object-cover rounded-full border-2 border-primary/50 transition-transform duration-300 hover:scale-110"
             data-testid="img-discord-avatar"
