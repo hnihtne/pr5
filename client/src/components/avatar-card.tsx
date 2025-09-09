@@ -16,19 +16,20 @@ interface AvatarCardProps {
 
 export default function AvatarCard({ socialLinks, onSocialClick }: AvatarCardProps) {
   return (
-    <Card className="glass-card p-8 text-center hover:bg-card/40 hover:border-primary/30 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
-      <div className="relative w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden">
-        <div className="avatar-glow" />
+    <Card className="glass-card neon-border p-8 text-center hover:bg-card/40 hover:neon-glow hover:-translate-y-1 hover:shadow-2xl transition-all duration-500">
+      <div className="relative w-28 h-28 mx-auto mb-6 holo-avatar">
         <img 
           src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300"
           alt="Frenda avatar"
-          className="w-full h-full object-cover rounded-full relative z-10 transition-transform duration-300 hover:scale-110"
+          className="w-full h-full object-cover rounded-full relative z-10 transition-transform duration-300 hover:scale-110 border-2 border-primary/50"
           data-testid="img-avatar"
         />
       </div>
       
-      <h1 className="text-2xl font-bold mb-2 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-        frenda
+      <h1 className="text-3xl font-bold mb-2 glitch" data-text="frenda">
+        <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+          frenda
+        </span>
       </h1>
       
       <div className="mb-4 font-mono text-sm h-6">

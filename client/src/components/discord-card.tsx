@@ -14,13 +14,13 @@ export default function DiscordCard() {
   };
 
   return (
-    <Card className="glass-card p-6 hover:bg-card/40 hover:border-primary/30 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
+    <Card className="glass-card neon-border p-6 hover:neon-glow hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500">
       <div className="flex items-center space-x-4 mb-4">
-        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center overflow-hidden">
+        <div className="w-12 h-12 rounded-full holo-avatar overflow-hidden">
           <img 
             src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150"
             alt="Discord avatar"
-            className="w-full h-full object-cover rounded-full"
+            className="w-full h-full object-cover rounded-full border-2 border-primary/50"
             data-testid="img-discord-avatar"
           />
         </div>
@@ -37,7 +37,7 @@ export default function DiscordCard() {
       </div>
       
       <Button 
-        className="w-full ripple bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-primary-foreground font-semibold py-3 px-6 transition-all duration-300 transform hover:scale-105"
+        className="w-full cyber-button bg-transparent hover:bg-primary text-primary hover:text-primary-foreground font-semibold py-3 px-6 transition-all duration-300 transform hover:scale-105 neon-glow"
         onClick={handleAddDiscord}
         data-testid="button-add-discord"
       >

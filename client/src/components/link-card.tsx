@@ -12,11 +12,11 @@ interface LinkCardProps {
 export default function LinkCard({ title, url, icon, gradient, onClick }: LinkCardProps) {
   return (
     <Card 
-      className="glass-card p-4 ripple cursor-pointer hover:bg-card/40 hover:border-primary/30 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 relative overflow-hidden"
+      className="glass-card neon-border cyber-button p-4 cursor-pointer hover:neon-glow hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500 relative overflow-hidden"
       onClick={onClick}
       data-testid={`card-link-${title.toLowerCase().replace(' ', '-')}`}
+      style={{ clipPath: 'none' }}
     >
-      <div className="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/20 to-transparent transition-all duration-500 hover:left-[100%]" />
       
       <div className="flex items-center space-x-3 relative z-10">
         <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${gradient} flex items-center justify-center`}>
