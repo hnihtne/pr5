@@ -29,18 +29,18 @@ export default function ParticleSystem() {
       canvas.height = window.innerHeight;
     };
 
-    const colors = ['hsl(325, 100%, 70%)', 'hsl(270, 95%, 75%)', 'hsl(195, 100%, 50%)'];
+    const colors = ['hsl(325, 100%, 70%)', 'hsl(270, 95%, 75%)', 'hsl(195, 100%, 50%)', 'hsl(120, 100%, 50%)'];
 
     const createParticle = (): Particle => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.5,
-      vy: (Math.random() - 0.5) * 0.5,
-      size: Math.random() * 2 + 1,
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: (Math.random() - 0.5) * 1.2,
+      size: Math.random() * 3 + 0.5,
       color: colors[Math.floor(Math.random() * colors.length)],
-      opacity: Math.random() * 0.5 + 0.1,
+      opacity: Math.random() * 0.8 + 0.2,
       life: 0,
-      maxLife: Math.random() * 300 + 200,
+      maxLife: Math.random() * 400 + 300,
     });
 
     const initParticles = () => {
@@ -85,10 +85,23 @@ export default function ParticleSystem() {
       particlesRef.current.forEach((particle) => {
         ctx.save();
         ctx.globalAlpha = particle.opacity;
+        
+        // Create glowing effect
+        const gradient = ctx.createRadialGradient(particle.x, particle.y, 0, particle.x, particle.y, particle.size * 3);
+        gradient.addColorStop(0, particle.color);
+        gradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Draw core particle
         ctx.fillStyle = particle.color;
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
         ctx.fill();
+        
         ctx.restore();
       });
     };

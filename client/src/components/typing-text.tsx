@@ -36,10 +36,10 @@ export default function TypingText({ text, delay = 0, speed = 100 }: TypingTextP
   }, [text, delay, speed]);
 
   return (
-    <span className="text-muted-foreground">
-      {displayedText}
+    <span className="text-muted-foreground font-mono">
+      <span className="text-accent">&gt;</span> {displayedText}
       {showCursor && (
-        <span className="typing-cursor">|</span>
+        <span className="terminal-cursor ml-1 w-2 h-4 inline-block">_</span>
       )}
     </span>
   );
