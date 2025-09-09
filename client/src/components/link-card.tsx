@@ -24,10 +24,10 @@ export default function LinkCard({ title, url, icon, gradient, onClick }: LinkCa
         </div>
         
         <div className="flex-1">
-          <h3 className="font-semibold text-foreground" data-testid={`text-link-title-${title.toLowerCase().replace(' ', '-')}`}>
+          <h3 className="font-semibold text-white" data-testid={`text-link-title-${title.toLowerCase().replace(' ', '-')}`}>
             {title}
           </h3>
-          <p className="text-sm text-muted-foreground font-mono truncate" data-testid={`text-link-url-${title.toLowerCase().replace(' ', '-')}`}>
+          <p className="text-sm text-white/80 font-mono truncate" data-testid={`text-link-url-${title.toLowerCase().replace(' ', '-')}`}>
             {url}
           </p>
         </div>
