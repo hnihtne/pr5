@@ -29,7 +29,7 @@ export default function ParticleSystem() {
       canvas.height = window.innerHeight;
     };
 
-    const colors = ['hsl(325, 100%, 70%)', 'hsl(270, 95%, 75%)', 'hsl(195, 100%, 50%)', 'hsl(120, 100%, 50%)'];
+    const colors = ['hsl(0, 0%, 90%)', 'hsl(0, 0%, 80%)', 'hsl(0, 0%, 95%)', 'hsl(0, 0%, 75%)'];
 
     const createParticle = (): Particle => ({
       x: Math.random() * canvas.width,
